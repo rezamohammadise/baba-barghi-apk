@@ -20,10 +20,20 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          mkdir -p "$SDK_ROOT/cmdline-tools"
+          curl -fsSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/clt.zip
+          unzip -qo /tmp/clt.zip -d /tmp/clt_extracted
+          rm -rf "$SDK_ROOT/cmdline-tools/latest"
+          mv /tmp/clt_extracted/cmdline-tools "$SDK_ROOT/cmdline-tools/latest"
+          export PATH="$PATH:$SDK_ROOT/cmdline-tools/latest/bin:$SDK_ROOT/platform-tools"
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager --install "cmdline-tools;latest" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci || npm install
 
       - name: Prebuild Android
         run: npx expo prebuild --platform android --clean
