@@ -1,25 +1,22 @@
 {
   "expo": {
-    "name": "SmartEnergyCity",
-    "slug": "SmartEnergyCity",
+    "name": "برق تاپ",
+    "slug": "baba-barghi-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
     "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
+      "package": "com.rezamohammadireal.SmartEnergyCity",
+      "versionCode": 1,
+      "minSdkVersion": 24,
+      "targetSdkVersion": 34
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "extra": {
+      "eas": {
+        "projectId": "0691952c-e3b6-4559-9b59-e57db8ec27c9"
+      }
+    },
+    "plugins": [
+      "expo-font"
+    ]
   }
 }
